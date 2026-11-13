@@ -1,0 +1,161 @@
+:root {
+  --warna-bg: #F4F1E1;
+  --warna-oranye: #FF6B35;
+  --warna-biru: #004E98;
+  --warna-kuning: #ECA72C;
+  --warna-gelap: #111827;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  background-color: var(--warna-bg);
+  color: var(--warna-gelap);
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, th {
+  font-family: 'Space Grotesk', Arial, sans-serif;
+  font-weight: 800;
+}
+
+.garis-retro {
+  height: 8px;
+  background: linear-gradient(90deg, 
+    #FF6B35 0%, #FF6B35 33.3%, 
+    #ECA72C 33.3%, #ECA72C 66.6%, 
+    #004E98 66.6%, #004E98 100%
+  );
+  border-bottom: 2.5px solid #111827;
+}
+
+.kotak-utama {
+  max-width: 950px; 
+  margin: 20px auto;
+  padding: 24px;
+  background-color: #ffffff;
+  border: 2.5px solid #111827;
+  border-radius: 12px;
+  box-shadow: 6px 6px 0px #111827;
+}
+
+.tabel-lapangan {
+  width: 100%;
+  border-collapse: collapse;
+  border: 2.5px solid #111827 !important;
+  margin: 15px 0;
+}
+
+.tabel-lapangan th {
+  background-color: var(--warna-bg);
+  color: var(--warna-gelap);
+  text-align: center;
+  font-size: 0.95rem;
+  border: 2px solid #111827 !important;
+  padding: 10px;
+}
+
+.tabel-lapangan td {
+  border: 1.5px solid #111827 !important;
+  text-align: center;
+  padding: 10px;
+}
+
+.input-kotak {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2.5px solid #111827 !important;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  background-color: #ffffff;
+  margin-top: 4px;
+}
+
+.input-kotak:focus {
+  border-color: #FF6B35 !important;
+  box-shadow: 3px 3px 0px #111827;
+}
+
+label {
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+.tombol {
+  display: inline-block;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  border: 2.5px solid #111827 !important;
+}
+
+.tombol-oranye {
+  background-color: #FF6B35 !important;
+  color: #ffffff !important;
+  border: 2.5px solid #111827 !important;
+  box-shadow: 3px 3px 0px #111827 !important;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tombol-oranye:hover {
+  background-color: #f15922 !important;
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0px #111827 !important;
+}
+
+.tombol-biru {
+  background-color: #004E98 !important;
+  color: #ffffff !important;
+  border: 2px solid #111827 !important;
+  box-shadow: 2px 2px 0px #111827 !important;
+  font-weight: 700;
+}
+
+.tombol-krem {
+  background-color: #F4F1E1 !important;
+  color: #111827 !important;
+  border: 2px solid #111827 !important;
+  box-shadow: 2px 2px 0px #111827 !important;
+  font-weight: 700;
+}
+
+.label-status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1.5px solid #111827;
+}
+
+.status-aktif {
+  background-color: #FF6B35;
+  color: #ffffff;
+}
+
+.status-perbaikan {
+  background-color: #ECA72C;
+  color: #111827;
+}
+
+.garis-pemisah {
+  border: none;
+  border-top: 2px solid #111827;
+  margin: 20px 0;
+}
+
+footer {
+  text-align: center;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+.tabel-lapangan td {
+  border: 1.5px solid #111827 !important;
+  text-align: center;
+  padding: 12px 8px; 
+}
