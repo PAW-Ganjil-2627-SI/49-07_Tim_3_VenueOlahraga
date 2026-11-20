@@ -14,6 +14,6 @@ class CheckRole
             return $next($request);
         }
 
-        abort(403, 'Unauthorized. Kamu tidak memiliki hak akses ke halaman ini.');
+        abort(403, 'Kamu tidak memiliki hak akses ke halaman ini.');
     }
 }

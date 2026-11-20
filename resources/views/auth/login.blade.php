@@ -3,47 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - 90 Court</title>
-    <style>
-        body { font-family: sans-serif; background: #f4f4f4; padding: 50px; }
-        .card { max-width: 400px; margin: 0 auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        h2 { margin-top: 0; color: #333; text-align: center; }
-        .alert-error { background: #ffcccc; color: #990000; padding: 10px; margin-bottom: 15px; border-radius: 4px; font-size: 14px; }
-        .form-group { margin-bottom: 15px; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
-        input[type="text"], input[type="password"] { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
-        button { width: 100%; padding: 10px; background: #222; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
-        button:hover { background: #444; }
-    </style>
+    <title>90 Court - Login</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
 <body>
 
-    <div class="card">
-        <h2>Login 90 Court</h2>
+    <div class="garis-retro"></div>
+
+    <div class="kotak-utama">
+
+        <header>
+            <h1>Login - 90 Court</h1>
+            <p>Masuk menggunakan akun untuk mengelola data arena / lapangan.</p>
+        </header>
+
+        <hr class="garis-pemisah">
 
         @if ($errors->any())
-            <div class="alert-error">
-                @foreach ($errors->all() as $error)
-                    <div>{{ $error }}</div>
-                @endforeach
+            <div style="background: #f8d7da; color: #721c24; padding: 10px 14px; margin-bottom: 15px; border-radius: 4px;">
+                <ul style="margin: 0; padding-left: 18px;">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
         @endif
 
-        <form action="{{ route('login') }}" method="POST">
-            @csrf
-            
-            <div class="form-group">
-                <label>Username:</label>
-                <input type="text" name="username" value="{{ old('username') }}" required autofocus>
-            </div>
+        <main>
+            <form action="{{ route('login') }}" method="POST">
+                @csrf
 
-            <div class="form-group">
-                <label>Password:</label>
-                <input type="password" name="password" required>
-            </div>
+                <div style="margin-bottom: 12px;">
+                    <label for="username" style="display: block; margin-bottom: 5px;"><strong>Username</strong></label>
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        value="{{ old('username') }}"
+                        required
+                        autofocus
+                        style="width: 100%; padding: 8px 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;"
+                    >
+                </div>
 
-            <button type="submit">Masuk / Login</button>
-        </form>
+                <div style="margin-bottom: 16px;">
+                    <label for="password" style="display: block; margin-bottom: 5px;"><strong>Password</strong></label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        required
+                        style="width: 100%; padding: 8px 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px;"
+                    >
+                </div>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+                    <button type="submit" class="tombol tombol-oranye" style="cursor: pointer; border: none;">
+                        Login
+                    </button>
+
+                    <span>
+                        Belum punya akun? <a href="{{ route('register') }}">Daftar di sini</a>
+                    </span>
+                </div>
+            </form>
+        </main>
+
+        <hr class="garis-pemisah">
+
+        <footer>
+            <p>Dibuat oleh: Adrian Pasha Fairuz Rachman | NIM: 102022530012 | Kelas: SI4907</p>
+        </footer>
+
     </div>
 
 </body>

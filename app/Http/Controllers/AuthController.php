@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
 {
@@ -12,21 +14,50 @@ class AuthController extends Controller
         return view('auth.login');
     }
 
+    public function register(Request $request)
+    {
+        $request->validate([
+            'username' => ['required', 'string', 'max:255', 'unique:users,username'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $user = User::create([
+            'username' => $request->username,
+            'password' => Hash::make($request->password),
+            'role'     => 'petugas',
+        ]);
+
+        Auth::login($user);
+
+        return redirect()->route('lapangan.daftar');
+    }
+
+
     public function login(Request $request)
     {
         $credentials = $request->validate([
-            'username' => ['required'],
-            'password' => ['required'],
+            'username' => ['required', 'string'],
+            'password' => ['required', 'string'],
         ]);
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-            return redirect()->intended('/daftar-lapangan')->with('success', 'Berhasil login, selamat datang!');
+
+            return redirect()->intended(route('lapangan.daftar'));
         }
+
         return back()->withErrors([
-            'email' => 'Email atau password salah, bro!',
-        ])->onlyInput('email');
+            'username' => 'Username atau password salah.',
+        ])->onlyInput('username');
     }
+
+    public function showRegisterForm()
+    {
+        return view('auth.register');
+    }
+
+
+
 
     public function logout(Request $request)
     {
@@ -34,6 +65,7 @@ class AuthController extends Controller
 
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-        return redirect('/login')->with('success', 'Kamu sudah berhasil logout.');
+
+        return redirect()->route('login');
     }
 }
