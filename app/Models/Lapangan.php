@@ -10,7 +10,7 @@ class Lapangan extends Model
     use HasFactory;
 
     protected $table = 'lapangan';
-    public $timestamps = false; 
+    public $timestamps = false;
 
     protected $fillable = [
         'nama_lapangan',
