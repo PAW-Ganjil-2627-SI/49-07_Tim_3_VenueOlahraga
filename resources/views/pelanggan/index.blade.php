@@ -14,12 +14,17 @@
       </p>
     </div>
     <div>
-      {{-- Tombol untuk menuju ke form tambah member --}}
       <a href="{{ route('pelanggan.create') }}" class="btn sport-btn-primary px-3 py-2 fw-bold">
         <i class="bi bi-plus-circle-fill me-1"></i> Tambah Member
       </a>
     </div>
   </div>
+
+  @if(session('success'))
+    <div class="alert alert-success border-2 border-dark fw-bold mb-4">
+      <i class="bi bi-check-circle-fill me-1"></i> {{ session('success') }}
+    </div>
+  @endif
 
   <div class="sport-static-card overflow-hidden">
     <div class="table-responsive">
@@ -36,7 +41,6 @@
         <tbody>
           @forelse($pelanggan as $row)
             @php
-              // buat atur logika inisial nama
               $words = explode(' ', trim($row->nama));
               $initials = strtoupper(substr($words[0], 0, 1) . (isset($words[1]) ? substr($words[1], 0, 1) : ''));
             @endphp
@@ -50,12 +54,20 @@
                   <span>{{ $row->nama }}</span>
                 </div>
               </td>
-              <td>{{ $row->id }}</td>
-              <td>{{ $row->kategoti }}</td>
+              <td class="font-monospace fw-bold">{{ $row->id }}</td>
+              <td>
+                @php
+                  $tierClass = match($row->kategoti) {
+                      'Gold' => 'badge-gold',
+                      'Silver' => 'badge-basic',
+                      default => 'badge-vip',
+                  };
+                @endphp
+                <span class="badge sport-badge {{ $tierClass }} px-2 py-1">{{ $row->kategoti }}</span>
+              </td>
               <td>{{ $row->kontak }}</td>
               <td class="text-end pe-3">
-                {{-- Mengarahkan ke halaman edit/profil berdasarkan ID member --}}
-                <a href="{{ route('pelanggan.edit', $row->id) }}" class="btn btn-sm btn-outline-dark py-1 px-2">
+                <a href="{{ route('pelanggan.edit', $row->id) }}" class="btn btn-sm sport-btn-outline py-1 px-2">
                   Profil
                 </a>
               </td>

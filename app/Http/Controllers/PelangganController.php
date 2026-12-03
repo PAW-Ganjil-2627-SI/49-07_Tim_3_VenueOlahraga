@@ -10,12 +10,12 @@ class PelangganController extends Controller
     public function index()
     {
         $pelanggan = Pelanggan::all();
-        return view('Layout.index', compact('pelanggan'));
+        return view('pelanggan.index', compact('pelanggan'));
     }
 
     public function create()
     {
-        return view('Layout.input-member');
+        return view('pelanggan.input-member');
     }
 
     public function store(Request $request)
@@ -59,7 +59,7 @@ class PelangganController extends Controller
 
     public function edit(Pelanggan $pelanggan)
     {
-        return view('Layout.profile-member', ['data' => $pelanggan]);
+        return view('pelanggan.profile-member', ['data' => $pelanggan]);
     }
 
     public function update(Request $request, Pelanggan $pelanggan)
